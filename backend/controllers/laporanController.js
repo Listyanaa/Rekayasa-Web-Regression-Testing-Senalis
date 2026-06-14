@@ -151,11 +151,6 @@ exports.createLaporan = async (req, res) => {
       });
     }
 
-    if (!req.file) {
-      return res.status(400).json({
-        message: "Foto wajib diupload"
-      });
-    }
 
     const lat = parseFloat(req.body.latitude);
     const lng = parseFloat(req.body.longitude);
