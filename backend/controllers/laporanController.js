@@ -150,6 +150,13 @@ exports.createLaporan = async (req, res) => {
         message: "Semua field wajib diisi"
       });
     }
+    
+    if (!req.file) {
+      return res.status(400).json({
+        message: "Foto wajib diupload"
+      });
+    }
+
 
 
     const lat = parseFloat(req.body.latitude);
