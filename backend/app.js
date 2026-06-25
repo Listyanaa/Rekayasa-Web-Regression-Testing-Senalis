@@ -16,8 +16,8 @@ require("./models/Relasi");
 const app = express();
 
 const limiter = rateLimit({
-  windowsMs = 1 * 60 * 1000,
-  max = 5,
+  windowMs: 1 * 60 * 1000,
+  max: 5,
   message: 'Too Many Request, please try again later.'
 });
 
