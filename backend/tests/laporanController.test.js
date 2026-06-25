@@ -33,7 +33,7 @@ jest.clearAllMocks();
 // =====================================
 // TEST CASE 1
 // =====================================
-test("TC01 - should return all laporan", async () => {
+test("TC01 [GET /laporan] Menampilkan seluruh data laporan", async () => {
 
 
 Laporan.findAll.mockResolvedValue([
@@ -51,7 +51,7 @@ expect(res.json).toHaveBeenCalled();
 // =====================================
 // TEST CASE 2
 // =====================================
-test("TC02 - should return 500 when database error occurs", async () => {
+test("TC02 [GET /laporan] Menampilkan error 500 saat database bermasalah", async () => {
 
 
 Laporan.findAll.mockRejectedValue(
@@ -68,7 +68,7 @@ expect(res.status).toHaveBeenCalledWith(500);
 // =====================================
 // TEST CASE 3
 // =====================================
-test("TC03 - should return laporan detail by id", async () => {
+test("TC03 [GET /laporan/:id] Menampilkan detail laporan berdasarkan ID", async () => {
 
 
 req.params.id = 1;
@@ -87,7 +87,7 @@ expect(res.json).toHaveBeenCalled();
 // =====================================
 // TEST CASE 4
 // =====================================
-test("TC04 - should return 404 when laporan not found", async () => {
+test("TC04 [GET /laporan/:id] Menampilkan error 404 jika laporan tidak ditemukan", async () => {
 
 
 Laporan.findOne.mockResolvedValue(null);
@@ -102,7 +102,7 @@ expect(res.status).toHaveBeenCalledWith(404);
 // =====================================
 // TEST CASE 5
 // =====================================
-test("TC05 - should create laporan successfully", async () => {
+test("TC05 [POST /laporan] Berhasil menambahkan laporan baru", async () => {
 
 
 req.body = {
@@ -130,7 +130,7 @@ expect(Laporan.create).toHaveBeenCalled();
 // =====================================
 // TEST CASE 6
 // =====================================
-test("TC06 - should reject empty required field", async () => {
+test("TC06 [POST /laporan] Menolak data wajib yang kosong", async () => {
 
 
 req.body = {};
@@ -145,7 +145,7 @@ expect(res.status).toHaveBeenCalledWith(400);
 // =====================================
 // TEST CASE 7
 // =====================================
-test("TC07 - should reject when foto not uploaded", async () => {
+test("TC07 [POST /laporan] Menolak laporan tanpa foto", async () => {
 
 
 req.body = {
@@ -165,7 +165,7 @@ expect(res.status).toHaveBeenCalledWith(400);
 // =====================================
 // TEST CASE 8
 // =====================================
-test("TC08 - should update laporan successfully", async () => {
+test("TC08 [PUT /laporan/:id] Berhasil mengubah data laporan", async () => {
 
 
 req.params.id = 1;
@@ -188,7 +188,7 @@ expect(mockUpdate).toHaveBeenCalled();
 // =====================================
 // TEST CASE 9
 // =====================================
-test("TC09 - should return 404 when laporan not found", async () => {
+test("TC09 [PUT /laporan/:id] Menampilkan error 404 jika laporan tidak ditemukan", async () => {
 
 
 Laporan.findOne.mockResolvedValue(null);
@@ -203,7 +203,7 @@ expect(res.status).toHaveBeenCalledWith(404);
 // =====================================
 // TEST CASE 10
 // =====================================
-test("TC10 - should delete laporan successfully", async () => {
+test("TC10 [DELETE /laporan/:id] Berhasil menghapus laporan", async () => {
 
   req.params.id = 1;
 
@@ -226,7 +226,7 @@ test("TC10 - should delete laporan successfully", async () => {
 // =====================================
 // TEST CASE 11
 // =====================================
-test("TC11 - should return 404 when laporan not found", async () => {
+test("TC11 [DELETE /laporan/:id] Menampilkan error 404 jika laporan tidak ditemukan", async () => {
 
 
 Laporan.findOne.mockResolvedValue(null);
@@ -239,7 +239,7 @@ expect(res.status).toHaveBeenCalledWith(404);
 });
 
 
-test("TC12 - should return laporan saya", async () => {
+test("TC12 [GET /laporan-saya] Menampilkan daftar laporan milik pengguna", async () => {
 
   Laporan.findAll.mockResolvedValue([
     { id_laporan: 1 }
@@ -252,7 +252,7 @@ test("TC12 - should return laporan saya", async () => {
 
 });
 
-test("TC13 - should return 500 on getLaporanSaya error", async () => {
+test("TC13 [GET /laporan-saya] Menampilkan error 500 saat terjadi kesalahan database", async () => {
 
   Laporan.findAll.mockRejectedValue(
     new Error("DB Error")
@@ -264,7 +264,7 @@ test("TC13 - should return 500 on getLaporanSaya error", async () => {
 
 });
 
-test("TC14 - should return laporan terpopuler", async () => {
+test("TC14 [GET /laporan-terpopuler] Menampilkan daftar laporan terpopuler", async () => {
 
   Laporan.findAll.mockResolvedValue([
     { id_laporan: 1 }
@@ -276,7 +276,7 @@ test("TC14 - should return laporan terpopuler", async () => {
 
 });
 
-test("TC15 - should return 500 on getLaporanTerpopuler error", async () => {
+test("TC15 [GET /laporan-terpopuler] Menampilkan error 500 saat terjadi kesalahan database", async () => {
 
   Laporan.findAll.mockRejectedValue(
     new Error("DB Error")
@@ -288,7 +288,7 @@ test("TC15 - should return 500 on getLaporanTerpopuler error", async () => {
 
 });
 
-test("TC16 - should return 404 when laporan not found", async () => {
+test("TC16 [PATCH /laporan/status/:id] Menampilkan error 404 jika laporan tidak ditemukan", async () => {
 
   req.params.id = 1;
 
@@ -300,7 +300,7 @@ test("TC16 - should return 404 when laporan not found", async () => {
 
 });
 
-test("TC17 - should reject invalid status", async () => {
+test("TC17 [PATCH /laporan/status/:id] Menolak perubahan status yang tidak valid", async () => {
 
   req.params.id = 1;
 
@@ -316,7 +316,7 @@ test("TC17 - should reject invalid status", async () => {
 
 });
 
-test("TC18 - should reject selesai without foto", async () => {
+test("TC18 [PATCH /laporan/status/:id] Menolak status selesai tanpa foto bukti", async () => {
 
   req.params.id = 1;
 
@@ -334,7 +334,7 @@ test("TC18 - should reject selesai without foto", async () => {
 
 });
 
-test("TC19 - should update status successfully", async () => {
+test("TC19 [PATCH /laporan/status/:id] Berhasil mengubah status laporan menjadi proses", async () => {
 
   req.params.id = 1;
 
@@ -354,7 +354,7 @@ test("TC19 - should update status successfully", async () => {
 
 });
 
-test("TC20 - should update selesai successfully", async () => {
+test("TC20 [PATCH /laporan/status/:id] Berhasil mengubah status laporan menjadi selesai", async () => {
 
   req.params.id = 1;
 
