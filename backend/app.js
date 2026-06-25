@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const rateLimit = require("express-rate-limit");
 
 const laporanRoutes = require("./routes/laporanRoutes");
 const userRoutes = require("./routes/userRoutes");
@@ -13,6 +14,14 @@ const notificationRoutes = require("./routes/NotificationRoutes");
 require("./models/Relasi");
 
 const app = express();
+
+const limiter = rateLimit({
+  windowsMs = 1 * 60 * 1000,
+  max = 5,
+  message: 'Too Many Request, please try again later.'
+});
+
+app.use(limiter);
 
 app.use(cors());
 app.use(express.json());
