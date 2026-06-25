@@ -508,10 +508,8 @@ exports.updateLaporan = async (req, res) => {
     const lat = parseFloat(req.body.latitude);
     const lng = parseFloat(req.body.longitude);
 
-    if (!isNaN(lat) && !isNaN(lng)) {
-      updateData.latitude = lat;
-      updateData.longitude = lng;
-    }
+    updateData.latitude = !isNaN(lat) ? lat : null;
+    updateData.longitude = !isNaN(lng) ? lng : null;
     
     if (req.file) {
       updateData.foto = req.file.filename;
